@@ -507,19 +507,31 @@ body{font-family:Arial,sans-serif;background:var(--bg);color:var(--texto);paddin
   .bottom-nav{display:none!important;}
 }
 /* Botão zoom individual no card */
-.card-zoom-btn{position:absolute;bottom:6px;right:6px;background:rgba(0,0,0,0.75);color:#fff;border:none;border-radius:6px;padding:5px 9px;font-size:12px;cursor:pointer;opacity:0;transition:opacity 0.15s;z-index:2;line-height:1;}
-.card:hover .card-zoom-btn{opacity:1;}
-@media(max-width:768px){.card-zoom-btn{opacity:0.85;padding:6px 10px;font-size:13px;}}
+.card-zoom-btn{position:absolute;bottom:7px;right:7px;width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,.7);
+  color:#fff;border:none;padding:0;font-size:13px;cursor:pointer;opacity:0;z-index:3;line-height:1;
+  display:flex;align-items:center;justify-content:center;transition:opacity .15s,transform .15s;backdrop-filter:blur(4px);}
+.card:hover .card-zoom-btn{opacity:.92;}
+.card-zoom-btn:hover{opacity:1;transform:scale(1.12);}
+@media(max-width:768px){.card-zoom-btn{opacity:.85;width:30px;height:30px;font-size:14px;}}
 /* Botão compartilhar no WhatsApp (canto inferior esquerdo) */
-.card-share-btn{position:absolute;bottom:6px;left:6px;background:rgba(37,211,102,0.92);color:#fff;border:none;border-radius:6px;padding:5px 9px;font-size:12px;cursor:pointer;opacity:0;transition:opacity 0.15s;z-index:2;line-height:1;}
-.card:hover .card-share-btn{opacity:1;}
-.card-share-btn:active{transform:scale(0.9);}
-@media(max-width:768px){.card-share-btn{opacity:0.9;padding:6px 10px;font-size:13px;}}
+/* Botões de compartilhar: logos oficiais, redondos e discretos */
+.card-share-btn,.card-insta-btn{
+  position:absolute;bottom:7px;width:28px;height:28px;border-radius:50%;border:none;padding:0;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;z-index:3;
+  opacity:0;transition:opacity .15s,transform .15s;box-shadow:0 2px 8px rgba(0,0,0,.45);}
+.card-share-btn{left:7px;background:#25D366;}
+.card-insta-btn{left:41px;background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%);}
+.card-share-btn svg,.card-insta-btn svg{width:16px;height:16px;fill:#fff;display:block;}
+.card:hover .card-share-btn,.card:hover .card-insta-btn{opacity:.92;}
+.card-share-btn:hover,.card-insta-btn:hover{opacity:1;transform:scale(1.12);}
+.card-share-btn:active,.card-insta-btn:active{transform:scale(.9);}
+@media(max-width:768px){
+  .card-share-btn,.card-insta-btn{opacity:.9;width:30px;height:30px;}
+  .card-share-btn svg,.card-insta-btn svg{width:17px;height:17px;}
+  .card-insta-btn{left:43px;}
+}
 /* Botão compartilhar no Instagram */
-.card-insta-btn{position:absolute;bottom:6px;left:44px;background:linear-gradient(45deg,#f09433,#dc2743,#bc1888);color:#fff;border:none;border-radius:6px;padding:5px 9px;font-size:12px;cursor:pointer;opacity:0;transition:opacity 0.15s;z-index:2;line-height:1;}
-.card:hover .card-insta-btn{opacity:1;}
-.card-insta-btn:active{transform:scale(0.9);}
-@media(max-width:768px){.card-insta-btn{opacity:0.9;padding:6px 10px;font-size:13px;left:47px;}}
+/* (o estilo do botão do Instagram está junto com o do WhatsApp, acima) */
 .zoom-insta-btn{background:linear-gradient(45deg,#f09433,#dc2743,#bc1888);color:#fff;border:none;border-radius:10px;padding:12px 18px;font-size:15px;font-weight:bold;cursor:pointer;display:inline-flex;align-items:center;gap:6px;}
 .zoom-insta-btn:active{transform:scale(0.96);}
 /* Botão compartilhar dentro do zoom */
@@ -631,6 +643,363 @@ body{background:#0e0e0e;}
   .hero p{font-size:12.5px;}
   .hero-btn{padding:12px 18px;font-size:13px;}
 }
+
+/* ══════════════════════════════════════════════════════
+   UPGRADE E-COMMERCE — banner rotativo, respiro nas
+   laterais, faixa de benefícios e cards com vida.
+   ══════════════════════════════════════════════════════ */
+:root{ --maxw:1460px; }
+
+/* ── Respiro nas laterais (fundo full-width, conteúdo centralizado) ── */
+.busca-bar > div{max-width:var(--maxw);margin:0 auto;}
+.stats{padding-inline:max(14px,calc((100% - var(--maxw))/2));}
+.layout{max-width:var(--maxw);margin:0 auto;width:100%;}
+
+/* ── BANNER ROTATIVO ── */
+.hero-slider{position:relative;overflow:hidden;background:#0b0b0b;cursor:grab;border-bottom:1px solid #1c1c1c;}
+.hero-slider:active{cursor:grabbing;}
+.slider-track{display:flex;transition:transform .65s cubic-bezier(.4,0,.2,1);will-change:transform;}
+.slider-track.no-transition{transition:none;}
+.slide{min-width:100%;min-height:380px;position:relative;display:flex;align-items:center;overflow:hidden;user-select:none;
+  padding:44px max(72px,calc((100% - var(--maxw))/2 + 20px));
+  background:linear-gradient(135deg,#090909 0%,#0f1720 55%,#05242f 100%);}
+.slide-bg{position:absolute;right:0;top:0;bottom:0;width:56%;background-size:cover;background-position:center;
+  opacity:.5;z-index:2;transition:opacity .4s;
+  -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 45%);mask-image:linear-gradient(to right,transparent 0%,#000 45%);}
+.hero-slider:hover .slide-bg{opacity:.62;}
+.slide-content{position:relative;z-index:3;max-width:min(560px,56%);}
+.slide-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(0,180,230,.14);border:1px solid rgba(0,180,230,.45);
+  color:var(--ciano);font-size:11px;font-weight:800;padding:6px 14px;border-radius:30px;margin-bottom:14px;
+  text-transform:uppercase;letter-spacing:1.4px;}
+.slide h1,.slide h2{font-size:clamp(23px,3.2vw,42px);font-weight:900;color:#fff;line-height:1.12;margin:0 0 10px;
+  text-shadow:0 2px 22px rgba(0,0,0,.6);letter-spacing:-.5px;}
+.slide h1 em,.slide h2 em{font-style:normal;background:linear-gradient(90deg,var(--ciano),var(--magenta) 70%,var(--amarelo));
+  -webkit-background-clip:text;background-clip:text;color:transparent;}
+.slide p{color:rgba(255,255,255,.72);font-size:14px;line-height:1.65;margin:0 0 22px;max-width:440px;}
+.slide-actions{display:flex;gap:10px;flex-wrap:wrap;}
+.btn-slide{background:linear-gradient(90deg,var(--ciano),#0090c4);color:#00222c;padding:12px 24px;border-radius:50px;
+  font-weight:800;font-size:13.5px;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:7px;font-family:inherit;
+  box-shadow:0 6px 22px rgba(0,180,230,.42);transition:transform .15s,box-shadow .2s;text-decoration:none;}
+.btn-slide:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(0,180,230,.6);}
+.btn-slide-ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.25);padding:12px 24px;
+  border-radius:50px;font-weight:700;font-size:13.5px;display:inline-flex;align-items:center;gap:7px;text-decoration:none;transition:background .2s;}
+.btn-slide-ghost:hover{background:rgba(255,255,255,.18);}
+.slider-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:20;background:rgba(255,255,255,.12);
+  border:1.5px solid rgba(255,255,255,.22);color:#fff;width:42px;height:42px;border-radius:50%;font-size:22px;line-height:1;
+  cursor:pointer;backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;transition:background .2s,transform .15s;}
+.slider-arrow:hover{background:rgba(0,180,230,.55);transform:translateY(-50%) scale(1.08);}
+.slider-prev{left:14px;} .slider-next{right:14px;}
+.slider-dots{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:20;}
+.slider-dot{width:9px;height:9px;border-radius:50%;border:none;background:rgba(255,255,255,.35);cursor:pointer;padding:0;transition:all .25s;}
+.slider-dot.active{background:var(--ciano);width:26px;border-radius:6px;}
+.slider-progress{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.08);z-index:20;}
+.slider-progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--ciano),var(--magenta));}
+
+/* ── FAIXA DE BENEFÍCIOS ── */
+.beneficios{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;background:#0e0e0e;border-bottom:1px solid #1c1c1c;
+  padding:14px max(14px,calc((100% - var(--maxw))/2));}
+.ben{display:flex;align-items:center;gap:11px;background:#141414;border:1px solid #1f1f1f;border-radius:12px;padding:12px 14px;}
+.ben-ico{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.ben:nth-child(1) .ben-ico{background:rgba(0,180,230,.16);}
+.ben:nth-child(2) .ben-ico{background:rgba(236,10,140,.16);}
+.ben:nth-child(3) .ben-ico{background:rgba(255,207,0,.16);}
+.ben:nth-child(4) .ben-ico{background:rgba(37,211,102,.16);}
+.ben b{display:block;font-size:13px;color:#fff;line-height:1.3;}
+.ben small{font-size:11.5px;color:#8a8a8a;}
+
+/* ── GRID com cara de vitrine ── */
+.grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;}
+.card-thumb{overflow:hidden;}
+.card-thumb img{transition:transform .4s ease;}
+.card:hover .card-thumb img{transform:scale(1.07);}
+
+/* ── WhatsApp flutuante (direita, logo acima do botão "Ver Pedido") ── */
+.zap-float{position:fixed;right:16px;bottom:calc(var(--nav-h) + 78px);z-index:500;width:54px;height:54px;border-radius:50%;
+  background:var(--verde);display:flex;align-items:center;justify-content:center;text-decoration:none;
+  box-shadow:0 6px 24px rgba(37,211,102,.5);transition:transform .15s;}
+.zap-float:hover{transform:scale(1.08);}
+.zap-float svg{width:29px;height:29px;fill:#fff;}
+
+/* ══════════════════════════════════════════════════════
+   SIDEBAR DE CATEGORIAS — miniatura real no lugar do emoji
+   ══════════════════════════════════════════════════════ */
+.sidebar{padding:14px 10px 24px;}
+.sidebar-titulo{font-size:10.5px;color:#5a5a5a;letter-spacing:2.5px;padding:0 8px 10px;border-bottom:1px solid #1c1c1c;margin-bottom:10px;}
+.sb-divider{border:none;border-top:1px solid #1a1a1a;margin:10px 4px;}
+/* Estilo PÍLULA: linha toda arredondada + miniatura redonda */
+.mi,.mg{padding:6px 12px 6px 7px;border-left:none;border-radius:999px;margin-bottom:4px;gap:11px;
+  transition:background .16s,transform .14s,box-shadow .2s;}
+.ms{padding:5px 10px 5px 7px;border-left:none;border-radius:999px;margin:0 0 3px 20px;gap:9px;
+  transition:background .16s,transform .14s;}
+.mi:hover,.mg:hover,.ms:hover{background:#252C3A;transform:translateX(3px);}
+.mi .ico,.mg .ico,.ms .ico{width:34px;height:34px;min-width:34px;border-radius:50%;overflow:hidden;
+  background:#171717;border:1px solid #242424;display:block;font-size:0;text-align:initial;}
+.ms .ico{width:28px;height:28px;min-width:28px;border-radius:50%;}
+.cat-thumb{width:100%;height:100%;object-fit:cover;display:block;}
+.ico-todas{display:flex!important;align-items:center;justify-content:center;font-size:15px!important;color:#fff;border:none!important;
+  background:linear-gradient(135deg,var(--ciano),var(--magenta) 60%,var(--amarelo))!important;}
+.mi .lbl,.mg .lbl{font-size:13.5px;font-weight:600;color:#c9c9c9;}
+.ms .lbl{font-size:12.5px;color:#8f8f8f;font-weight:500;}
+.mi .cnt,.mg .cnt,.ms .cnt{font-size:10.5px;color:#6a6a6a;background:#151515;border:1px solid #242424;
+  padding:2px 7px;border-radius:999px;font-family:monospace;}
+.mg .seta{font-size:16px;color:#4a4a4a;transition:transform .2s;margin-left:2px;line-height:1;}
+.mg.aberto .seta{transform:rotate(90deg);}
+.mi.ativo,.mg.ativo,.ms.ativo{background:linear-gradient(90deg,rgba(0,180,230,.30),rgba(0,180,230,.06));
+  box-shadow:0 0 0 1px rgba(0,180,230,.5),0 4px 16px rgba(0,180,230,.18);}
+.mi.ativo .lbl,.mg.ativo .lbl,.ms.ativo .lbl{color:#fff;}
+.mi.ativo .cnt,.mg.ativo .cnt,.ms.ativo .cnt{color:var(--ciano);background:rgba(0,180,230,.12);border-color:rgba(0,180,230,.35);}
+.mi.ativo .ico,.ms.ativo .ico,.mg.ativo .ico{border-color:rgba(0,180,230,.5);}
+.mi.lancamentos{background:linear-gradient(90deg,rgba(236,10,140,.30),rgba(236,10,140,.05));
+  box-shadow:0 0 0 1px rgba(236,10,140,.5),0 4px 16px rgba(236,10,140,.18);}
+.mi.lancamentos .lbl{color:#fff;font-size:13.5px;}
+.mi.lancamentos .cnt{background:var(--magenta);color:#fff;border-color:transparent;font-weight:bold;}
+.mi.lancamentos.ativo{box-shadow:0 0 0 1px rgba(236,10,140,.6),0 4px 18px rgba(236,10,140,.25);}
+
+/* Título da categoria com miniatura (no lugar do emoji) */
+.cat-titulo{display:flex;align-items:center;gap:11px;}
+.cat-titulo-thumb{width:30px;height:30px;border-radius:8px;object-fit:cover;border:1px solid #2a2a2a;flex-shrink:0;}
+.cat-titulo-chip{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;
+  font-size:14px;color:#fff;flex-shrink:0;
+  background:linear-gradient(135deg,var(--ciano),var(--magenta) 60%,var(--amarelo));}
+.cat-titulo-lbl{flex:1;}
+
+/* ══════════════════════════════════════════════════════
+   RODAPÉ em colunas
+   ══════════════════════════════════════════════════════ */
+.site-footer{background:#070707;padding:0;text-align:left;margin-bottom:4px;}
+.foot-cmyk{height:5px;margin:0 0 28px;}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1.2fr 1.1fr;gap:30px;
+  padding:0 max(16px,calc((100% - var(--maxw))/2)) 26px;}
+.foot-col h4{font-size:12px;color:#fff;text-transform:uppercase;letter-spacing:1.6px;margin-bottom:14px;
+  position:relative;padding-bottom:8px;}
+.foot-col h4::after{content:"";position:absolute;left:0;bottom:0;width:26px;height:2px;background:var(--ciano);}
+.foot-col a{display:block;color:#9a9a9a;font-size:13px;text-decoration:none;padding:5px 0;cursor:pointer;
+  transition:color .15s,transform .15s;}
+.foot-col a:hover{color:var(--ciano);transform:translateX(3px);}
+.foot-txt{display:block;color:#787878;font-size:12.5px;line-height:1.8;padding:6px 0;}
+.foot-logo{background:#fff;border-radius:14px;padding:12px 16px;display:inline-flex;box-shadow:0 4px 18px rgba(0,0,0,.4);}
+.foot-logo img{height:68px;width:auto;display:block;}
+.foot-sobre{color:#787878;font-size:12.5px;line-height:1.75;margin-top:14px;max-width:330px;}
+.foot-btn{display:inline-flex!important;align-items:center;gap:7px;border-radius:9px;padding:10px 14px!important;
+  font-size:12.5px;font-weight:bold;margin-bottom:8px;}
+.foot-btn.zap{background:var(--verde);color:#00250f!important;}
+.foot-btn.zap:hover{filter:brightness(1.08);transform:none!important;}
+.foot-btn.pdf{border:1px solid var(--ciano);color:var(--ciano)!important;}
+.foot-btn.pdf:hover{background:rgba(0,180,230,.12);transform:none!important;}
+.foot-bottom{border-top:1px solid #161616;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  padding:16px max(16px,calc((100% - var(--maxw))/2));font-size:11.5px;color:#4a4a4a;letter-spacing:.5px;}
+@media(max-width:900px){ .foot-grid{grid-template-columns:1fr 1fr;gap:24px;} }
+@media(max-width:560px){ .foot-grid{grid-template-columns:1fr;} .foot-bottom{justify-content:center;text-align:center;} }
+
+@media(max-width:900px){ .beneficios{grid-template-columns:repeat(2,1fr);} }
+@media(max-width:768px){
+  .slide{min-height:330px;padding:26px 20px 46px;}
+  .slide-content{max-width:100%;}
+  .slide-bg{width:100%;opacity:.3;
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 65%);mask-image:linear-gradient(to bottom,transparent 0%,#000 65%);}
+  .slider-arrow{display:none;}  /* no celular o deslizar (swipe) já resolve */
+  .ben small{display:none;}
+  .grid{grid-template-columns:repeat(2,1fr);gap:10px;}
+}
+
+/* ══════════════════════════════════════════════════════
+   PALETA DO SITE — "Grafite Azulado"
+   Cinza-chumbo com um toque de azul (nada de preto duro).
+   Escuro o bastante pra a estampa saltar, sem competir com ela.
+   Para trocar a cor do site, mexa SÓ nestas variáveis.
+   ══════════════════════════════════════════════════════ */
+:root{
+  --bg:#161A22;     /* fundo da página          */
+  --bg2:#1A1F29;    /* faixas (busca, benefícios, stats) */
+  --bg3:#252C3A;    /* campos e realces          */
+  --superf:#1F2532; /* cards, painéis            */
+  --borda:#2A3140;
+  --linha:#2A3140;  /* bordas e divisórias       */
+  --side:#12161E;   /* barra de categorias       */
+  --foot:#10141B;   /* rodapé                    */
+}
+body{background:var(--bg);}
+.hero-slider{background:var(--bg);border-bottom-color:var(--linha);}
+.slide{background:linear-gradient(135deg,#141821 0%,#18222E 55%,#0B2A38 100%);}
+.busca-bar,.stats,.beneficios{background:var(--bg2);border-bottom-color:var(--linha);}
+.bottom-nav{background:var(--bg2);border-top-color:var(--linha);}
+.sidebar{background:var(--side);border-right-color:var(--linha);}
+.card,.card-info,.stat,.ben,.cat-titulo{background:var(--superf);border-color:var(--linha);}
+.card:hover{border-color:var(--ciano);}
+.modal-box{background:var(--bg2);border-color:var(--linha);}
+.busca-wrap input{background:var(--bg3);border-color:var(--linha);}
+.site-footer{background:var(--foot);}
+.foot-bottom{border-top-color:var(--linha);}
+.sidebar-titulo{border-bottom-color:var(--linha);}
+.sb-divider{border-top-color:var(--linha);}
+.mi:hover,.mg:hover,.ms:hover{background:var(--bg3);}
+.mi .ico,.mg .ico,.ms .ico{background:var(--bg3);border-color:var(--linha);}
+.mi .cnt,.mg .cnt,.ms .cnt{background:#151A22;border-color:var(--linha);}
+.cat-titulo-thumb{border-color:var(--linha);}
+
+
+/* ── ARTE CROMO: tema claro, leve e focado nas gravuras ── */
+:root{
+  color-scheme:light;
+  --bg:#f7f5f0;
+  --bg2:#fffdf9;
+  --bg3:#f2efe8;
+  --superf:#ffffff;
+  --borda:#e7e1d8;
+  --linha:#e9e3da;
+  --side:#fffdf9;
+  --foot:#f2efe9;
+  --texto:#302d28;
+  --texto2:#59544c;
+  --texto3:#746e64;
+  --texto4:#90897f;
+  --ciano:#698b82;
+  --magenta:#a7796e;
+  --amarelo:#b49a68;
+  --verde:#2e7956;
+  --verde-escuro:#246344;
+}
+html{background:var(--bg);}
+body{background:var(--bg)!important;color:var(--texto)!important;}
+.header{background:#fffdf9!important;box-shadow:0 2px 12px rgba(51,43,32,.06)!important;}
+.header::after,.foot-cmyk{
+  background:linear-gradient(90deg,#9caa9e 0 33.33%,#c8a99a 33.33% 66.66%,#d4bf91 66.66% 100%)!important;
+}
+.logo-img{height:96px!important;}
+.hero-slider{background:#fffdf9!important;border-bottom:1px solid var(--linha)!important;}
+.slide{
+  background:linear-gradient(120deg,#fffdf9 0%,#f6f2eb 64%,#eee8dd 100%)!important;
+}
+.slide-bg{opacity:.16!important;-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 46%)!important;mask-image:linear-gradient(to right,transparent 0%,#000 46%)!important;}
+.hero-slider:hover .slide-bg{opacity:.24!important;}
+.slide h1,.slide h2{color:var(--texto)!important;text-shadow:none!important;}
+.slide h1 em,.slide h2 em{
+  color:#7a6650!important;background:none!important;-webkit-text-fill-color:#7a6650!important;
+}
+.slide p{color:#665f55!important;text-shadow:none!important;}
+.slide-pill{background:#eef1eb!important;border-color:#dbe3d8!important;color:#54705c!important;}
+.btn-slide{background:#64806b!important;color:#fff!important;box-shadow:0 3px 10px rgba(66,96,72,.16)!important;}
+.btn-slide:hover{background:#526f59!important;box-shadow:0 5px 14px rgba(66,96,72,.2)!important;}
+.btn-slide-ghost{background:rgba(255,255,255,.9)!important;color:#514a41!important;border-color:#ddd6ca!important;}
+.btn-slide-ghost:hover{background:#fff!important;}
+.slider-arrow{background:rgba(255,253,249,.9)!important;border-color:#ddd6ca!important;color:#5a554d!important;backdrop-filter:blur(8px);}
+.slider-arrow:hover{background:#fff!important;color:#344e3e!important;}
+.slider-dot{background:#bdb6aa!important;}
+.slider-dot.active{background:#69836d!important;}
+.slider-progress{background:#e9e3da!important;}
+.slider-progress-fill{background:#83967d!important;}
+.busca-bar,.stats,.beneficios{background:var(--bg2)!important;border-color:var(--linha)!important;}
+.busca-wrap input,.campo-grupo input,.campo-grupo textarea{
+  background:#fff!important;border-color:#ded8ce!important;color:var(--texto)!important;
+  box-shadow:0 1px 3px rgba(51,43,32,.03);
+}
+.busca-wrap input::placeholder{color:#968f84!important;}
+.busca-wrap input:focus,.campo-grupo input:focus,.campo-grupo textarea:focus{border-color:#8da18b!important;}
+.stat,.ben{background:#fff!important;border-color:var(--linha)!important;box-shadow:0 2px 10px rgba(51,43,32,.035);}
+.stat-num{color:#4f6654!important;}
+.stat-label{color:#817a70!important;}
+.stat:nth-child(1)::before,.stat:nth-child(2)::before,.stat:nth-child(3)::before{background:#a9b5a4!important;}
+.stat:nth-child(2)::before{background:#c4a69b!important;}
+.stat:nth-child(3)::before{background:#cbb98f!important;}
+.stat:nth-child(1) .stat-num,.stat:nth-child(2) .stat-num,.stat:nth-child(3) .stat-num{color:#586e59!important;}
+.ben b{color:#38342e!important;}
+.ben small{color:#817a70!important;}
+.ben-ico,.ben:nth-child(1) .ben-ico,.ben:nth-child(2) .ben-ico,.ben:nth-child(3) .ben-ico,.ben:nth-child(4) .ben-ico{
+  background:#f1f2ec!important;color:#60735d!important;
+}
+.sidebar{background:var(--side)!important;border-right-color:var(--linha)!important;}
+.sidebar-titulo{color:#867f74!important;border-bottom-color:var(--linha)!important;}
+.sb-divider{border-top-color:var(--linha)!important;}
+.mi:hover,.mg:hover,.ms:hover{background:#f3f1eb!important;box-shadow:none!important;}
+.mi .ico,.mg .ico,.ms .ico{background:#f3f1eb!important;border-color:#e5dfd5!important;}
+.ico-todas,.cat-titulo-chip{background:#e9eee7!important;color:#57705b!important;border-color:#dbe3d8!important;}
+.mi .lbl,.mg .lbl,.ms .lbl{color:#58534b!important;}
+.mi .cnt,.mg .cnt,.ms .cnt{background:#f4f1eb!important;border-color:#e7e1d8!important;color:#898276!important;}
+.mi.ativo,.mg.ativo,.ms.ativo{
+  background:#edf1e9!important;border:1px solid #dce5d9!important;box-shadow:none!important;
+}
+.mi.ativo .lbl,.mg.ativo .lbl,.ms.ativo .lbl{color:#45634c!important;}
+.mi.ativo .cnt,.mg.ativo .cnt,.ms.ativo .cnt{background:#f7f9f5!important;border-color:#dce5d9!important;color:#57765e!important;}
+.mi.lancamentos,.mi.lancamentos.ativo{background:#f5eee9!important;border:1px solid #eadbd3!important;box-shadow:none!important;}
+.mi.lancamentos .lbl{color:#886459!important;}
+.mi.lancamentos .cnt{background:#eadbd3!important;color:#705247!important;border-color:transparent!important;}
+.cat-titulo{background:#fffdf9!important;border-color:var(--linha)!important;border-left:3px solid #a39a7d!important;color:var(--texto)!important;box-shadow:0 2px 12px rgba(51,43,32,.04)!important;}
+.cat-titulo small{color:var(--texto3)!important;}
+.cat-titulo-thumb{border-color:#e5dfd5!important;}
+.grid{gap:14px!important;}
+.card,.card-info{background:#fff!important;border-color:#e8e2d9!important;box-shadow:0 2px 10px rgba(51,43,32,.045)!important;}
+.card{border-radius:12px!important;}
+.card:hover{border-color:#c6d0c1!important;transform:translateY(-2px)!important;box-shadow:0 8px 22px rgba(51,43,32,.09)!important;}
+.card.selecionado{border-color:#729076!important;box-shadow:0 0 0 1px #729076,0 6px 18px rgba(75,111,80,.12)!important;}
+.card-thumb,.card-thumb img{background:#f8f6f1!important;border-color:#eee9e0!important;}
+.card-num{color:#38342e!important;}
+.card-cat{color:#827b70!important;}
+.card-badge{background:#e9e2ce!important;color:#655a43!important;box-shadow:none!important;}
+.card-check{background:#64806b!important;color:#fff!important;}
+.pag-btn{background:#fff!important;border-color:#e4ded4!important;color:#746e64!important;}
+.pag-btn:hover{border-color:#aab7a4!important;color:#4f6654!important;}
+.pag-btn.atual{background:#64806b!important;border-color:#64806b!important;color:#fff!important;}
+.pag-info{color:#857e73!important;}
+.carrinho-fab{background:#4f7858!important;color:#fff!important;box-shadow:0 4px 14px rgba(57,96,64,.2)!important;}
+.carrinho-badge{background:#fff!important;color:#4f7858!important;}
+.bottom-nav{background:rgba(255,253,249,.97)!important;border-top-color:var(--linha)!important;box-shadow:0 -3px 14px rgba(51,43,32,.05)!important;}
+.bnav-btn:active{background:#f2efe8!important;}
+.bnav-btn .bnav-lbl{color:#777166!important;}
+.bnav-btn.ativo .bnav-lbl{color:#54725a!important;}
+.modal-cats,.modal-overlay{background:rgba(45,40,32,.38)!important;backdrop-filter:blur(4px);}
+.modal-cats-header,.modal-box{background:#fffdf9!important;border-color:var(--linha)!important;color:var(--texto)!important;}
+.modal-cats-header{border-bottom-color:var(--linha)!important;}
+.modal-cats-fechar,.modal-fechar-btn{color:#817a70!important;}
+.modal-header{border-bottom-color:var(--linha)!important;}
+.modal-header h2{color:var(--texto)!important;}
+.item-pedido{background:#f8f6f1!important;border-color:var(--linha)!important;}
+.item-thumb{background:#fff!important;}
+.item-num{color:#55725a!important;}
+.item-nome{color:#4d473e!important;}
+.item-cat,.item-remover{color:#837c71!important;}
+.tamanhos-label,.campo-grupo label{color:#70695e!important;}
+.tam-chip,.zoom-tam-chip{background:#fff!important;border-color:#e3ddd3!important;}
+.tam-chip span,.zoom-tam-chip{color:#635c52!important;}
+.tam-check{background:#f5f2ec!important;border-color:#d9d2c7!important;}
+.tam-chip.marcado,.zoom-tam-chip.zm{background:#eef2eb!important;border-color:#8ca18a!important;}
+.tam-chip.marcado span,.zoom-tam-chip.zm{color:#4e6b53!important;}
+.tam-chip.marcado .tam-check{background:#64806b!important;border-color:#64806b!important;color:#fff!important;}
+.qtd-val{color:var(--texto)!important;}
+.qtd-btn{background:#f1eee8!important;color:#5f594f!important;}
+.btn-whatsapp{background:#2e7956!important;color:#fff!important;}
+.btn-whatsapp:active{background:#246344!important;}
+.zoom-overlay{background:rgba(248,246,240,.98)!important;}
+.zoom-img{background:#fff!important;border-color:#e3ddd3!important;box-shadow:0 12px 36px rgba(51,43,32,.13)!important;}
+.zoom-num{color:#514b42!important;}
+.zoom-nome{color:#817a70!important;}
+.zoom-fechar{background:rgba(255,253,249,.92)!important;color:#625c52!important;box-shadow:0 2px 10px rgba(51,43,32,.08);}
+.zoom-fechar:hover{color:#28251f!important;}
+.zoom-nav button{background:#fff!important;border-color:#e3ddd3!important;color:#625c52!important;}
+.zoom-nav button:active{background:#f1eee8!important;}
+.zoom-add-btn{background:#64806b!important;color:#fff!important;}
+.zoom-add-btn.adicionado{background:#edf2eb!important;color:#4e6b53!important;}
+.zoom-share-btn{background:#2e7956!important;color:#fff!important;}
+.site-footer{background:var(--foot)!important;border-top:1px solid var(--linha)!important;color:var(--texto)!important;}
+.foot-col h4{color:#49443c!important;}
+.foot-col h4::after{background:#a39a7d!important;}
+.foot-col a,.foot-txt,.foot-sobre,.foot-addr{color:#716b61!important;}
+.foot-col a:hover{color:#4f7057!important;}
+.foot-btn.pdf{border-color:#9eaa98!important;color:#55705b!important;}
+.foot-bottom{border-top-color:#e3ddd3!important;color:#817a70!important;}
+.foot-logo{box-shadow:0 2px 10px rgba(51,43,32,.1)!important;}
+@media(max-width:768px){
+  .logo-img{height:72px!important;}
+  .slide{min-height:320px!important;padding:26px 20px 46px!important;}
+  .slide-bg{opacity:.12!important;-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 68%)!important;mask-image:linear-gradient(to bottom,transparent 0%,#000 68%)!important;}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;}
+  .conteudo{padding:10px!important;}
+  .ben{padding:10px!important;}
+}
+@media(min-width:769px){
+  .grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))!important;}
+}
+
+
 </style>
 </head>
 <body>
@@ -640,14 +1009,21 @@ body{background:#0e0e0e;}
   <img class="logo-img" src="/logo.png" alt="Arte Cromo — Distribuidora de Gravuras">
 </header>
 
-<!-- HERO -->
-<section class="hero">
-  <h1>Estampas &amp; Gravuras para seus <b>Quadros</b></h1>
-  <p>Mais de 1.100 artes em alta resolução · Atacado e varejo · Enviamos para todo o Brasil</p>
-  <div class="hero-cta">
-    <a class="hero-btn zap" href="https://wa.me/5511987916193?text=Ol%C3%A1!%20Vim%20pelo%20cat%C3%A1logo%20Arte%20Cromo%20e%20quero%20fazer%20um%20pedido." target="_blank">💬 Falar no WhatsApp</a>
-    <a class="hero-btn pdf" href="/catalogo_arte_cromo.pdf">📥 Baixar catálogo em PDF</a>
-  </div>
+<!-- BANNER ROTATIVO -->
+<section class="hero-slider" id="heroSlider" aria-label="Destaques Arte Cromo">
+  <div class="slider-track" id="sliderTrack"></div>
+  <button class="slider-arrow slider-prev" onclick="slideMove(-1)" aria-label="Anterior">&#8249;</button>
+  <button class="slider-arrow slider-next" onclick="slideMove(1)" aria-label="Próximo">&#8250;</button>
+  <div class="slider-dots" id="sliderDots"></div>
+  <div class="slider-progress"><div class="slider-progress-fill" id="sliderProgressFill"></div></div>
+</section>
+
+<!-- BENEFÍCIOS -->
+<section class="beneficios">
+  <div class="ben"><span class="ben-ico">🖼️</span><div><b>+1.100 estampas</b><small>Catálogo sempre crescendo</small></div></div>
+  <div class="ben"><span class="ben-ico">💎</span><div><b>Alta resolução</b><small>Prontas para impressão</small></div></div>
+  <div class="ben"><span class="ben-ico">🏷️</span><div><b>Atacado e varejo</b><small>Preço para revenda</small></div></div>
+  <div class="ben"><span class="ben-ico">🚚</span><div><b>Todo o Brasil</b><small>Enviamos para sua cidade</small></div></div>
 </section>
 
 <!-- BUSCA + STATS + BOTÃO PDF -->
@@ -688,16 +1064,48 @@ body{background:#0e0e0e;}
 <!-- FOOTER -->
 <footer class="site-footer">
   <div class="foot-cmyk"></div>
-  <div class="foot-brand">
-    <span class="foot-logo"><img src="/logo.png" alt="Arte Cromo"></span>
+  <div class="foot-grid">
+    <div class="foot-col">
+      <span class="foot-logo"><img src="/logo.png" alt="Arte Cromo" style="cursor:pointer" title="Voltar ao topo" onclick="window.scrollTo({top:0,behavior:'smooth'})"></span>
+      <p class="foot-sobre">Distribuidora de gravuras e estampas para quadros. Mais de 1.100 artes em alta resolução, prontas para imprimir — atacado e varejo para todo o Brasil.</p>
+    </div>
+
+    <div class="foot-col">
+      <h4>Categorias</h4>
+      <a onclick="selecionarCat('Religioso','sidebar-desktop')">Religioso</a>
+      <a onclick="selecionarCat('Natureza','sidebar-desktop')">Natureza</a>
+      <a onclick="selecionarCat('Animais','sidebar-desktop')">Animais</a>
+      <a onclick="selecionarCat('Abstrato','sidebar-desktop')">Abstrato</a>
+      <a onclick="selecionarCat('Veículos','sidebar-desktop')">Veículos</a>
+      <a onclick="selecionarCat(null,'sidebar-desktop')">Ver todas &rarr;</a>
+    </div>
+
+    <div class="foot-col">
+      <h4>Contato</h4>
+      <a href="https://wa.me/5511987916193" target="_blank" rel="noopener">WhatsApp · 11 98791-6193</a>
+      <a href="https://instagram.com/artecromoestampas" target="_blank" rel="noopener">Instagram · @artecromoestampas</a>
+      <a href="mailto:arte.cromo@yahoo.com.br">arte.cromo@yahoo.com.br</a>
+      <span class="foot-txt">Rua Primo Baudini, 354<br>Jd Augusta · São Mateus<br>São Paulo/SP</span>
+    </div>
+
+    <div class="foot-col">
+      <h4>Atalhos</h4>
+      <a class="foot-btn zap" href="https://wa.me/5511987916193?text=Ol%C3%A1!%20Vim%20pelo%20cat%C3%A1logo%20Arte%20Cromo%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener">Fazer pedido no WhatsApp</a>
+      <a class="foot-btn pdf" href="/catalogo_arte_cromo.pdf">Baixar catálogo em PDF</a>
+      <a onclick="selecionarCat('Lançamentos','sidebar-desktop')">Ver lançamentos</a>
+    </div>
   </div>
-  <div class="foot-contacts">
-    <a href="https://wa.me/5511987916193" target="_blank">📱 11 98791-6193</a>
-    <a href="mailto:arte.cromo@yahoo.com.br">✉️ arte.cromo@yahoo.com.br</a>
+
+  <div class="foot-bottom">
+    <span>© <span id="foot-ano"></span> Arte Cromo · Distribuidora de Gravuras</span>
+    <span>Catálogo digital · artecromoestampas.com.br</span>
   </div>
-  <div class="foot-addr">Rua Primo Baudini, 354 · Jd Augusta · São Mateus · São Paulo/SP</div>
-  <div class="foot-copy">© Arte Cromo · Distribuidora de Gravuras</div>
 </footer>
+
+<!-- WHATSAPP FLUTUANTE -->
+<a class="zap-float" href="https://wa.me/5511987916193?text=Ol%C3%A1!%20Vim%20pelo%20cat%C3%A1logo%20Arte%20Cromo%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.28.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.86 9.86 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm0 18.02h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.16 8.16 0 0 1-1.25-4.35c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.2-8.23 8.2z"/></svg>
+</a>
 
 <!-- BOTTOM NAV (mobile) -->
 <nav class="bottom-nav">
@@ -772,75 +1180,110 @@ body{background:#0e0e0e;}
 
 <script>
 const WHATSAPP = "5511987916193";
+const INSTAGRAM = "artecromoestampas";                       // @ do perfil (sem o arroba)
+const INSTAGRAM_URL = "https://instagram.com/" + INSTAGRAM;
+
+// Logos oficiais (SVG) usados nos botões de compartilhar dos cards
+const SVG_WA = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.28.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.86 9.86 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm0 18.02h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.16 8.16 0 0 1-1.25-4.35c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.2-8.23 8.2z"/></svg>`;
+const SVG_IG = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41 1.27-.06 1.65-.07 4.85-.07M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.31-1.46.72-2.13 1.38C1.35 2.68.94 3.35.63 4.14.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.31.79.72 1.46 1.38 2.13.67.66 1.34 1.07 2.13 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56.79-.31 1.46-.72 2.13-1.38.66-.67 1.07-1.34 1.38-2.13.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91-.31-.79-.72-1.46-1.38-2.13C21.32 1.35 20.65.94 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0z"/><path d="M12 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"/><circle cx="18.41" cy="5.59" r="1.44"/></svg>`;
 const TAMANHOS = ["20x30","30x40","40x50","50x70","60x90","80x120"];
 
+// Ícone de cada categoria = miniatura real de uma estampa dela (nada de emoji).
+// Categorias sem nenhuma imagem somem sozinhas do menu.
 const MENU = [
-  { lbl:"🆕  Lançamentos", cat:"Lançamentos",  emoji:"🆕",  destaque:true },
-  { lbl:"Todas",           cat:null,           emoji:"🗂️" },
+  { lbl:"Lançamentos", cat:"Lançamentos", destaque:true },
+  { lbl:"Todas",       cat:null },
   { divider:true },
-  { lbl:"Abstrato",        cat:"Abstrato",     emoji:"🔷" },
-  { lbl:"Alimentos",       cat:"Alimentos",    emoji:"🍽️" },
-  { lbl:"Animais",         cat:null,           emoji:"🐾", subs:[
-    { lbl:"Leão",           cat:"Animais › Leão",           emoji:"🦁" },
-    { lbl:"Cavalos",        cat:"Animais › Cavalos",        emoji:"🐴" },
-    { lbl:"Outros Animais", cat:"Animais › Outros Animais", emoji:"🐾" },
+  { lbl:"Abstrato",  cat:"Abstrato" },
+  { lbl:"Alimentos", cat:"Alimentos" },
+  { lbl:"Animais",   cat:"Animais", subs:[
+    { lbl:"Leão",           cat:"Animais › Leão" },
+    { lbl:"Cavalos",        cat:"Animais › Cavalos" },
+    { lbl:"Outros Animais", cat:"Animais › Outros Animais" },
   ]},
-  { lbl:"Datas",           cat:"Datas Comemorativas", emoji:"🎉" },
-  { lbl:"Esportes",        cat:"Esportes",     emoji:"⚽" },
-  { lbl:"Frases",          cat:"Frases",       emoji:"💬" },
-  { lbl:"Mulheres",        cat:"Mulheres",     emoji:"👤" },
-  { lbl:"Natureza",        cat:null,           emoji:"🌿", subs:[
-    { lbl:"Flores",         cat:"Natureza › Flores",   emoji:"🌸" },
-    { lbl:"Paisagem",       cat:"Natureza › Paisagem", emoji:"🌄" },
-    { lbl:"Árvores",        cat:"Natureza › Árvores",  emoji:"🌳" },
+  { lbl:"Datas",     cat:"Datas Comemorativas", subs:[
+    { lbl:"Dia das Mães", cat:"Datas Comemorativas › Dia das Mães" },
+    { lbl:"Natal",        cat:"Datas Comemorativas › Natal" },
   ]},
-  { lbl:"Old Money",       cat:"Old Money",    emoji:"💎" },
-  { lbl:"Pessoas",         cat:"Pessoas",      emoji:"👥" },
-  { lbl:"Religioso",       cat:"Religioso",    emoji:"✝️" },
-  { lbl:"Veículos",        cat:null,           emoji:"🚗", subs:[
-    { lbl:"Carros",         cat:"Veículos › Carros", emoji:"🚗" },
-    { lbl:"Motos",          cat:"Veículos › Motos",  emoji:"🏍️" },
+  { lbl:"Esportes",  cat:"Esportes" },
+  { lbl:"Frases",    cat:"Frases" },
+  { lbl:"Mulheres",  cat:"Mulheres" },
+  { lbl:"Natureza",  cat:"Natureza", subs:[
+    { lbl:"Flores",   cat:"Natureza › Flores" },
+    { lbl:"Paisagem", cat:"Natureza › Paisagem" },
+    { lbl:"Árvores",  cat:"Natureza › Árvores" },
+  ]},
+  { lbl:"Old Money", cat:"Old Money" },
+  { lbl:"Pessoas",   cat:"Pessoas" },
+  { lbl:"Religioso", cat:"Religioso" },
+  { lbl:"Veículos",  cat:"Veículos", subs:[
+    { lbl:"Carros", cat:"Veículos › Carros" },
+    { lbl:"Motos",  cat:"Veículos › Motos" },
   ]},
   { divider:true },
-  { lbl:"Outros",           cat:"Outros",          emoji:"🖼️" },
+  { lbl:"Outros",    cat:"Outros" },
 ];
 
 const PRODUTOS = __LISTA_PRODUTOS__;
-const POR_PAG = 16;
+const POR_PAG = 40;   // vitrine mais cheia (as imagens carregam sob demanda)
 let paginaAtual=1, catAtiva=null, busca="", carrinho=[], zoomIdx=0, zoomFiltrados=[];
 // ── Persistência do carrinho ────────────────────────────
 (function(){ try{const c=localStorage.getItem('arte_carrinho');if(c) carrinho=JSON.parse(c);}catch(e){} })();
 function salvarCarrinho(){try{localStorage.setItem('arte_carrinho',JSON.stringify(carrinho));}catch(e){}}
 
-function contarCat(cat){ return cat ? PRODUTOS.filter(p=>p.cat===cat).length : PRODUTOS.length; }
+// Uma categoria "pai" (ex.: Natureza) engloba as filhas (Natureza › Flores).
+function catMatch(pcat,cat){
+  if(!cat) return true;
+  const c=String(pcat||"");
+  return c===cat || c.startsWith(cat+" › ");
+}
+function contarCat(cat){ return cat ? PRODUTOS.filter(p=>catMatch(p.cat,cat)).length : PRODUTOS.length; }
+function thumbDeCat(cat){
+  if(!cat) return null;
+  const p=PRODUTOS.find(x=>catMatch(x.cat,cat));
+  return p ? urlAbsoluta(p.thumb||p.img_web||p.img||"") : null;
+}
+function icoHTML(item){
+  if(item.cat===null) return `<span class="ico ico-todas">▦</span>`;
+  const t=thumbDeCat(item.cat);
+  return t ? `<span class="ico"><img class="cat-thumb" src="${t}" alt="" loading="lazy"></span>`
+           : `<span class="ico"></span>`;
+}
 
 function buildMenu(containerId){
   const el = document.getElementById(containerId);
   el.innerHTML = '<div class="sidebar-titulo">Categorias</div>';
   MENU.forEach(item=>{
-    if(item.divider){ const hr=document.createElement("hr"); hr.style.cssText="border:none;border-top:1px solid #252525;margin:6px 0;"; el.appendChild(hr); return; }
+    if(item.divider){ const hr=document.createElement("hr"); hr.className="sb-divider"; el.appendChild(hr); return; }
     if(item.subs){
-      const total = item.subs.reduce((s,sub)=>s+contarCat(sub.cat),0);
+      const total = contarCat(item.cat);
+      if(!total) return;                       // grupo sem imagem não aparece
       const gid = "g"+containerId+item.lbl.replace(/\W/g,"_");
-      const h = document.createElement("div"); h.className="mg"; h.id="h"+gid;
-      h.innerHTML=`<span class="ico">${item.emoji}</span><span class="lbl">${item.lbl}</span><span class="cnt">${total}</span><span class="seta">▶</span>`;
-      h.onclick=()=>{ const c=document.getElementById(gid); const o=c.classList.toggle("aberto"); h.classList.toggle("aberto",o); };
+      const h = document.createElement("div"); h.className="mg"; h.id="h"+gid; h.dataset.cat=item.cat||"";
+      h.innerHTML=`${icoHTML(item)}<span class="lbl">${item.lbl}</span><span class="cnt">${total}</span><span class="seta">›</span>`;
+      h.onclick=()=>{
+        const c=document.getElementById(gid);
+        const o=c.classList.toggle("aberto"); h.classList.toggle("aberto",o);
+        selecionarCat(item.cat, containerId);  // clicar no grupo já mostra tudo dele
+      };
       el.appendChild(h);
       const gc=document.createElement("div"); gc.className="mg-content"; gc.id=gid;
       item.subs.forEach(sub=>{
         const qtd=contarCat(sub.cat);
+        if(!qtd) return;                       // subcategoria vazia não aparece
         const d=document.createElement("div"); d.className="ms"; d.dataset.cat=sub.cat||"";
-        d.innerHTML=`<span class="ico">${sub.emoji}</span><span class="lbl">${sub.lbl}</span><span class="cnt">${qtd}</span>`;
-        d.onclick=()=>selecionarCat(sub.cat, containerId);
+        d.innerHTML=`${icoHTML(sub)}<span class="lbl">${sub.lbl}</span><span class="cnt">${qtd}</span>`;
+        d.onclick=e=>{ e.stopPropagation(); selecionarCat(sub.cat, containerId); };
         gc.appendChild(d);
       });
       el.appendChild(gc);
     } else {
       const qtd = contarCat(item.cat);
+      if(item.cat!==null && !qtd) return;      // categoria vazia não aparece
       const d=document.createElement("div");
       d.className="mi"+(item.destaque?" lancamentos":"")+(item.cat===catAtiva||(item.cat===null&&catAtiva===null)?" ativo":"");
       d.dataset.cat=item.cat||"";
-      d.innerHTML=`<span class="ico">${item.emoji}</span><span class="lbl">${item.lbl}</span><span class="cnt">${qtd}</span>`;
+      d.innerHTML=`${icoHTML(item)}<span class="lbl">${item.lbl}</span><span class="cnt">${qtd}</span>`;
       d.onclick=()=>selecionarCat(item.cat, containerId);
       el.appendChild(d);
     }
@@ -849,18 +1292,19 @@ function buildMenu(containerId){
 
 function atualizarMenuAtivo(cat){
   ["sidebar-desktop","sidebar-mobile"].forEach(id=>{
-    document.querySelectorAll(`#${id} .mi, #${id} .ms`).forEach(e=>{
+    document.querySelectorAll(`#${id} .mi, #${id} .ms, #${id} .mg`).forEach(e=>{
       e.classList.toggle("ativo", e.dataset.cat === (cat === null ? "" : cat));
     });
   });
 }
 
 function atualizarTitulo(cat, total){
-  const found = MENU.flatMap(m=>m.subs||[m]).find(m=>m.cat===cat);
-  const emoji = found ? found.emoji : "🗂️";
   const label = cat ? cat : "Todas as Imagens";
+  const t = thumbDeCat(cat);
+  const ico = t ? `<img class="cat-titulo-thumb" src="${t}" alt="">`
+                : `<span class="cat-titulo-chip">▦</span>`;
   document.getElementById("cat-titulo").innerHTML =
-    `${emoji} ${label} <small id="cat-count">${total} imagens</small>`;
+    `${ico}<span class="cat-titulo-lbl">${label}</span><small id="cat-count">${total} imagens</small>`;
 }
 
 function selecionarCat(cat, containerId){
@@ -893,7 +1337,7 @@ function filtrar(){
 function getProdutos(){
   if(!busca && !catAtiva) return PRODUTOS;
   return PRODUTOS.filter(p=>{
-    const mc = !catAtiva || p.cat === catAtiva;
+    const mc = catMatch(p.cat, catAtiva);
     const mb = !busca ||
       String(PRODUTOS.indexOf(p)+1).padStart(4,"0").includes(busca) ||
       p.nome.toLowerCase().includes(busca) ||
@@ -926,8 +1370,8 @@ function render(){
         <div class="card-badge">NOVO</div>
         ${imgSrc?`<img data-src="${imgSrc}" alt="${num}" onerror="if(!this.dataset.err){this.dataset.err=1;this.src='${p.img}'}">`:'<div class="placeholder">🖼️</div>'}
         <div class="card-check">✓</div>
-        <button class="card-share-btn" title="Compartilhar no WhatsApp">📲</button>
-        <button class="card-insta-btn" title="Compartilhar no Instagram">📷</button>
+        <button class="card-share-btn" title="Compartilhar no WhatsApp">${SVG_WA}</button>
+        <button class="card-insta-btn" title="Compartilhar no Instagram">${SVG_IG}</button>
         <button class="card-zoom-btn" title="Ver ampliado">🔍</button>
       </div>
       <div class="card-info">
@@ -1184,7 +1628,7 @@ async function compartilharInsta(p){
   if(!p) return;
   const num=String(PRODUTOS.indexOf(p)+1).padStart(4,"0");
   const urlWeb=urlAbsoluta(p.img_web||p.img||"");
-  const legenda=`Arte Cromo — Estampa nº ${num}\nCatálogo: ${location.origin}\n#artecromo #estampas #gravuras #quadros #decoração`;
+  const legenda=`Arte Cromo — Estampa nº ${num}\n@${INSTAGRAM}\nCatálogo: ${location.origin}\n#artecromo #estampas #gravuras #quadros #decoração`;
   // 1) Celular: menu nativo com a imagem (Instagram entre as opções)
   try{
     if(navigator.canShare){
@@ -1247,11 +1691,92 @@ function _observar(){
   document.querySelectorAll('img[data-src]').forEach(img=>_lazyObs.observe(img));
 }
 
+// ══════════════════════════════════════════════
+//  BANNER ROTATIVO — usa estampas reais do catálogo
+// ══════════════════════════════════════════════
+const SLIDES=[
+  { tag:"Catálogo digital", h:"Conheça as estampas da <em>Arte Cromo</em>",
+    p:"Mais de 1.100 artes em alta resolução, prontas para imprimir e emoldurar. Escolha, monte seu pedido e envie pelo WhatsApp.",
+    btn:"Ver todas as estampas", cat:null },
+  { tag:"Lançamentos", h:"Novidades chegando <em>toda semana</em>",
+    p:"As artes que acabaram de entrar no catálogo, fresquinhas para o seu quadro.",
+    btn:"Ver lançamentos", cat:"Lançamentos" },
+  { tag:"Religioso", h:"Fé em cada <em>detalhe</em>",
+    p:"Vitrais, santos e arte sacra em alta definição — os campeões de pedido.",
+    btn:"Ver religiosos", cat:"Religioso" },
+  { tag:"Natureza", h:"Paisagens que <em>respiram</em>",
+    p:"Flores, árvores e paisagens para deixar qualquer ambiente mais leve.",
+    btn:"Ver natureza", cat:"Natureza" },
+];
+function imgDeCat(cat){
+  const lista = cat ? PRODUTOS.filter(p=>p.cat===cat||String(p.cat||"").startsWith(cat)) : PRODUTOS;
+  const p = lista[0] || PRODUTOS[0];
+  return p ? urlAbsoluta(p.img_web||p.img||p.thumb||"") : "";
+}
+function slideIrCat(cat){ selecionarCat(cat,"sidebar-desktop"); }
+let slideIdx=0, slideTimer=null, slideProgT=null, slidePausado=false;
+const SLIDE_MS=6000;
+function montarSlides(){
+  const track=document.getElementById("sliderTrack"), dots=document.getElementById("sliderDots");
+  if(!track) return;
+  const zapLink=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Olá! Vim pelo catálogo Arte Cromo e quero fazer um pedido.")}`;
+  track.innerHTML=SLIDES.map((s,i)=>{
+    const bg=imgDeCat(s.cat), H=(i===0?"h1":"h2");
+    return `<div class="slide">
+      ${bg?`<div class="slide-bg" style="background-image:url('${bg}')"></div>`:``}
+      <div class="slide-content">
+        <span class="slide-pill">${s.tag}</span>
+        <${H}>${s.h}</${H}>
+        <p>${s.p}</p>
+        <div class="slide-actions">
+          <button class="btn-slide" onclick='slideIrCat(${JSON.stringify(s.cat)})'>${s.btn} &rarr;</button>
+          <a class="btn-slide-ghost" href="${zapLink}" target="_blank" rel="noopener">Falar no WhatsApp</a>
+        </div>
+      </div>
+    </div>`;
+  }).join("");
+  dots.innerHTML=SLIDES.map((_,i)=>`<button class="slider-dot${i===0?" active":""}" onclick="slideTo(${i})" aria-label="Slide ${i+1}"></button>`).join("");
+  aplicarSlide(); iniciarAuto();
+  const hs=document.getElementById("heroSlider");
+  hs.addEventListener("mouseenter",()=>slidePausado=true);
+  hs.addEventListener("mouseleave",()=>slidePausado=false);
+  // arrastar/deslizar no celular
+  let x0=null;
+  hs.addEventListener("touchstart",e=>{ x0=e.touches[0].clientX; },{passive:true});
+  hs.addEventListener("touchend",e=>{
+    if(x0===null) return;
+    const dx=e.changedTouches[0].clientX-x0;
+    if(Math.abs(dx)>45) slideMove(dx<0?1:-1);
+    x0=null;
+  },{passive:true});
+}
+function aplicarSlide(){
+  const track=document.getElementById("sliderTrack");
+  if(track) track.style.transform=`translateX(-${slideIdx*100}%)`;
+  document.querySelectorAll(".slider-dot").forEach((d,i)=>d.classList.toggle("active",i===slideIdx));
+}
+function slideTo(i){ slideIdx=(i+SLIDES.length)%SLIDES.length; aplicarSlide(); iniciarAuto(); }
+function slideMove(d){ slideTo(slideIdx+d); }
+function iniciarAuto(){
+  clearInterval(slideTimer); clearInterval(slideProgT);
+  const fill=document.getElementById("sliderProgressFill");
+  let t=0;
+  if(fill) fill.style.width="0%";
+  slideProgT=setInterval(()=>{
+    if(slidePausado) return;
+    t+=100;
+    if(fill) fill.style.width=Math.min(100,(t/SLIDE_MS)*100)+"%";
+    if(t>=SLIDE_MS){ t=0; slideIdx=(slideIdx+1)%SLIDES.length; aplicarSlide(); if(fill) fill.style.width="0%"; }
+  },100);
+}
+
 // Init
 buildMenu("sidebar-desktop");
 buildMenu("sidebar-mobile");
 document.getElementById("cat-num").textContent=[...new Set(PRODUTOS.map(p=>p.cat))].filter(c=>c&&!c.startsWith('_')).length;
 selecionarCat(null,"sidebar-desktop");
+montarSlides();
+(function(){ const a=document.getElementById("foot-ano"); if(a) a.textContent=new Date().getFullYear(); })();
 </script>
 </body>
 </html>
