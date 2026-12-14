@@ -77,7 +77,8 @@ def main():
     ok1 = rodar('montar_catalogo.py')         # site
     ok2 = rodar('atualizar_produtos_html.py') # painel admin
     ok3 = rodar('gerar_pdf.py')               # catalogo PDF
-    if ok1 and ok2 and ok3:
+    ok4 = rodar('gerar_paginas_seo.py')        # paginas de categoria e sitemap
+    if ok1 and ok2 and ok3 and ok4:
         log(f'REBUILD COMPLETO — {total} imagens. Site + painel + PDF em sincronia.')
     else:
         log('REBUILD terminou COM ERROS (veja acima).')
